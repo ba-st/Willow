@@ -4,30 +4,57 @@ on:
   - pull_request
   - workflow_dispatch
 jobs:
-   unit-tests:
+   unit-tests-pharo-12:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        smalltalk:
-          - Pharo64-11
-          - Pharo64-10
-          - Pharo64-9.0
-          - Pharo64-8.0
-      fail-fast: false
-    name: ${{ matrix.smalltalk }}
+    name: Pharo64-12
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up Smalltalk CI
-        uses: hpi-swa/setup-smalltalkCI@v1
-        with:
-          smalltalk-image: ${{ matrix.smalltalk }}
+      - uses: actions/checkout@v6
       - name: Load Image and Run Tests
-        run: smalltalkci -s ${{ matrix.smalltalk }} .smalltalkci/unit-tests.ston
+        uses: ba-st-actions/pharo-ci@v12
+        with:
+          spec: .smalltalkci/.unit-tests.ston
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         timeout-minutes: 15
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v5
         with:
-          name: Unit-Tests-${{matrix.smalltalk}}
+          name: Unit-Tests-Pharo-12
           token: ${{ secrets.CODECOV_TOKEN }}
+          flags: unit
+   unit-tests-pharo-13:
+    runs-on: ubuntu-latest
+    name: Pharo64-13
+    steps:
+      - uses: actions/checkout@v6
+      - name: Load Image and Run Tests
+        uses: ba-st-actions/pharo-ci@v13
+        with:
+          spec: .smalltalkci/.unit-tests.ston
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        timeout-minutes: 15
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          name: Unit-Tests-Pharo-13
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: unit
+   unit-tests-pharo-14:
+    runs-on: ubuntu-latest
+    name: Pharo64-14
+    steps:
+      - uses: actions/checkout@v6
+      - name: Load Image and Run Tests
+        uses: ba-st-actions/pharo-ci@v14
+        with:
+          spec: .smalltalkci/.unit-tests.ston
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        timeout-minutes: 15
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          name: Unit-Tests-Pharo-14
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: unit
